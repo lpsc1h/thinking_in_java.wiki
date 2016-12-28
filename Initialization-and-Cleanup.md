@@ -41,3 +41,28 @@ default constructor <==> no-arg constructor, used to create a default object. if
       }
     }
 if you create one, then the complier would NOT create the default constructor for you.
+
+#3. the **This** keyword
+Suppose you’re inside a method and you’d like to get the reference to the current object. Since that reference is passed secretly by the compiler, there’s no identifier for it. However, for this purpose there’s a keyword: **this**. The **this** keyword—**which can be used only inside a non-static method**—produces the reference to the object that the method has been called for. You can treat the reference just like any other object reference. Keep in mind that if you’re calling a method of your class from within another method of your class, you don’t need to use **this**. You simply call the method. The current **this** reference is automatically used for the other method. Thus you can say:
+
+    public class Apricot{
+     void pick(){}
+     void pit(){
+        pick();
+    }
+
+inside pit(), you could say **this.pick()** but there is no need to do so, the compiler does this for you automatically. the **this** keyword is used only for those special cases in which you need to explicitly use the reference to the current object. for example, it is often used in **return** statements when you want to return the reference to the current object.
+    public class Leaf{
+      int i=0;
+      Leaf increment(){
+       i++;
+       **return this**;
+      }
+      void print(){
+       System.out.println("i=" +i);
+      }
+    public static void main(String[] args){
+      Leaf x = new Leaf();
+      x.increment().increment().increment().print();
+      }
+    }
