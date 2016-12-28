@@ -27,3 +27,6 @@ the rule for Java to distinguish the overloaded methods is: each overloaded meth
       static void f(int i, String s) {
         print("int: " + i + ", String: " + s);
     }
+
+## overloading with primitives
+A primitive can be automatically promoted from a smaller type to a larger one, and this can be slightly confusing in combination with overloading.If your argument is wider, then you must perform a narrowing conversion with a cast. if you do not do so, the compiler will issue an error message
