@@ -52,6 +52,7 @@ Suppose you’re inside a method and you’d like to get the reference to the cu
     }
 
 inside pit(), you could say **this.pick()** but there is no need to do so, the compiler does this for you automatically. the **this** keyword is used only for those special cases in which you need to explicitly use the reference to the current object. for example, it is often used in **return** statements when you want to return the reference to the current object.
+    
     public class Leaf{
       int i=0;
       Leaf increment(){
