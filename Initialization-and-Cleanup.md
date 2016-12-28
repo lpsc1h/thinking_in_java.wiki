@@ -30,3 +30,14 @@ the rule for Java to distinguish the overloaded methods is: each overloaded meth
 
 ## overloading with primitives
 A primitive can be automatically promoted from a smaller type to a larger one, and this can be slightly confusing in combination with overloading.If your argument is wider, then you must perform a narrowing conversion with a cast. if you do not do so, the compiler will issue an error message
+
+#2. Default Constructors
+default constructor <==> no-arg constructor, used to create a default object. if you create a class without constructors, the compiler will automatically create a default constructor for you.
+
+    class Bird {}
+    public class DefaultConstructor {
+      public static void main(String[] args) {
+        Bird b = new Bird(); // Default!
+      }
+    }
+if you create one, then the complier would NOT create the default constructor for you.
