@@ -279,4 +279,5 @@ define an array:
 or
 
     int a1[];
-`ss`
+`ss
+sfsi`
