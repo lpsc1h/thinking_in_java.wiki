@@ -154,7 +154,7 @@ Within a class, the order of initialization is determined by the order that the 
     class Window {
       Window(int marker) { print("Window(" + marker + ")"); }
     }
-   class House {
+    class House {
       Window w1 = new Window(1); // Before constructor
       House() {
         // Show that we’re in the constructor:
