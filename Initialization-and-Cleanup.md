@@ -139,3 +139,7 @@ Normally, when you say this, it is in the sense of “this object” or “the c
     default constructor (no args)
     petalCount = 47 s = hi
     *///:~
+
+#4. Member Initialization
+Java guarantees the variables are initialized before they are being used. if a variable is in a method, then it has to be initialized by the programmer; if a primitive is a field in a class, then it can be initialized by the compiler into a default value.
+When you define an object reference inside a class without initializing it to a new object, that reference is given a special value of null.
