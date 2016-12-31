@@ -250,13 +250,23 @@ If you want to place initialization at the point of definition, it looks the sam
     f2(1)
      f3(1)
      *///:~
+
 **Bowl** allows you to view the creation of a class, and **Table** and **Cupboard** have **static** members of **Bowl** scattered through their class definitions. Note that **Cupboard** creates a **non-static Bowl bowl3** prior to the **static** definitions.
+
 From the output, you can see that the **static initialization** occurs only if it’s necessary. If you don’t create a **Table** object and you never refer to **Table.bowl1** or **Table.bowl2**, the static **Bowl bowl1** and **bowl2** will never be created. They are initialized only when the first **Table** object is created (or the first static access occurs). **After that, the static objects are not reinitialized**.
+
 The order of initialization is **statics first**, if they haven’t already been initialized by a previous object creation, and **then the non-static objects**. You can see the evidence of this in the output. To execute main( ) (a static method), the **static_initialization** class must be loaded, and its **static fields table and cupboard** are then initialized, **which causes those classes to be loaded, and since they both contain static Bowl objects, Bowl is then loaded**. Thus, all the classes in this particular program get loaded before main( ) starts. This is usually not the case, because in typical programs you won’t have everything linked together by statics as you do in this example.
+
 To summarize the process of creating an object, consider a class called **Dog**:
+
     1. **Even though it doesn’t explicitly use the static keyword, the constructor is actually a static method**. So the first time an object of type Dog is created, or the first time a static method or static field of class Dog is accessed, the Java interpreter must locate Dog.class, which it does by searching through the classpath.
+
     2. As **Dog.class** is loaded(creating a Class object),all of its static initializers are run. Thus, static initialization takes place only once, as the Class object is loaded for the first time.
+
     3. When you create a new **Dog()**,the construction process for a Dog object first allocates enough storage for a Dog object on the heap.
+
     4. This storage is wiped to zero, automatically setting all the primitives in that Dog object to their default values (zero for numbers and the equivalent for boolean and char) and the references to null.
+
     5. Any initialization that occurs at the point of field definition are executed.
+
     6. Constructors are executed, this might actually involve a fair amount of activity, especially when inheritance is involved.
