@@ -270,3 +270,13 @@ To summarize the process of creating an object, consider a class called **Dog**:
 5). Any initialization that occurs at the point of field definition are executed.
 
 6). Constructors are executed, this might actually involve a fair amount of activity, especially when inheritance is involved.
+
+## Array Initialization
+Array: a group of the same type of primitives or objects.
+define an array:
+
+    int[] a1; // this is a more sensible way to define an array
+or
+
+    int a1[];
+`ss`
