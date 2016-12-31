@@ -142,4 +142,41 @@ Normally, when you say this, it is in the sense of “this object” or “the c
 
 #4. Member Initialization
 Java guarantees the variables are initialized before they are being used. if a variable is in a method, then it has to be initialized by the programmer; if a primitive is a field in a class, then it can be initialized by the compiler into a default value.
-When you define an object reference inside a class without initializing it to a new object, that reference is given a special value of null.
+When you define an object reference inside a class without initializing it to a new object, that reference is given a special value of **null**.
+##Order of Initialization
+Within a class, the order of initialization is determined by the order that the variables are defined within the class. The variable definitions may be scattered throughout and in between method definitions, but the variables are initialized before any methods can be called—even the constructor.
+
+    //: initialization/OrderOfInitialization.java
+    // Demonstrates initialization order.
+    // import static net.mindview.util.Print.*;
+    // When the constructor is called to create a
+    // Window object, you’ll see a message:
+    class Window {
+      Window(int marker) { print("Window(" + marker + ")"); }
+    }
+   class House {
+      Window w1 = new Window(1); // Before constructor
+      House() {
+        // Show that we’re in the constructor:
+        print("House()");
+        w3 = new Window(33); // Reinitialize w3
+      }
+      Window w2 = new Window(2); // After constructor
+      void f() { print("f()"); }
+      Window w3 = new Window(3); // At end
+    }
+    public class OrderOfInitialization {
+      public static void main(String[] args) {
+        House h = new House();
+        h.f(); // Shows that construction is done
+      }
+    } /* Output:
+    Window(1)
+    Window(2)
+    Window(3)
+    House()
+    Window(33)
+    f()
+    *///:~
+In House, the definitions of the Window objects are intentionally scattered about to prove that they’ll all get initialized before the constructor is entered or anything else can happen. In addition, w3 is reinitialized inside the constructor.
+From the output, you can see that the w3 reference gets initialized twice: once before and once during the constructor call. (The first object is dropped, so it can be garbage collected later.) This might not seem efficient at first, but it guarantees proper initialization
