@@ -279,7 +279,30 @@ define an array:
 or
 
     int a1[];
-`ss
-sfsi`
+The compiler doesn’t allow you to tell it how big the array is. you can use **new** to specify how many elements in the array.
 
-`sss`
+To create storage for the array, you must write an initialization expression. For arrays, initialization can appear anywhere in your code, but you can also use a special kind of initialization expression that must occur at the point where the array is created. This special initialization is a set of values surrounded by curly braces. The storage allocation (the equivalent of using new) is taken care of by the compiler in this case.
+
+    int[] a1 = { 1, 2, 3, 4, 5 };
+
+## Variable argument lists
+
+    class A {}
+    public class VarArgs {
+     static void printArray(Object[] args) {
+         for(Object obj : args)
+          System.out.print(obj + " ");
+         System.out.println();
+      }
+      public static void main(String[] args) {
+        printArray(new Object[]{
+          new Integer(47), new Float(3.14), new Double(11.11)
+        });
+        printArray(new Object[]{"one", "two", "three" });
+        printArray(new Object[]{new A(), new A(), new A()});
+      }
+     } /* sample output:
+    47 3.14 11.11
+    one two three
+    A@1a46e30 A@3e25a5 A@19821f 
+    */
