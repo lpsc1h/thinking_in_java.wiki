@@ -306,3 +306,5 @@ To create storage for the array, you must write an initialization expression. Fo
     one two three
     A@1a46e30 A@3e25a5 A@19821f 
     */
+
+the default behavior (if you don’t define a **toString( )** method for your class) is to print the class name and the address of the object.
