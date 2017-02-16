@@ -4,5 +4,6 @@
 #2. Package: the lib unit
    A package contains a group of classes, under the same **namespace**.
    for example, there is a utility lib in java organized under the namespace **java.util**; and one of the classes is **Arraylist**, One way to use an **ArrayList** is to specify the full name **java.util.ArrayList**.
+
      java.util.ArrayList list = new java.util.ArrayList();    
    
